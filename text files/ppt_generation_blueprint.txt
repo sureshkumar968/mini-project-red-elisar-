@@ -183,18 +183,10 @@ Comparison dimensions (Before vs After improvements):
 - Before: multiple repeated entries for same endpoint/type
 - After: endpoint+type dedup with evidence consolidation
 
-Add one RAG vs No-RAG table on this slide:
-
-| Metric | No-RAG Baseline | Red ELISAR (RAG) | Gain |
-|---|---:|---:|---:|
-| Tactical Coverage | 25.0% | 36.4% | +11.4% |
-| Valid Techniques Ratio | 75.0% | 97.4% | +22.4% |
-| Grounded Chain Score | 66.8% | 83.2% | +16.4% |
-| Hallucination Rate | 19.3% | 0.0% | -19.3% |
-| Chain Flow Coherence | 71.0% | 98.4% | +27.4% |
-
-Short takeaway line:
-RAG gives major quality and grounding gains while preserving practical runtime.
+RAG vs No-RAG table: pending. The earlier table came from typed-in target
+values, not a real run, and was removed. Run
+  python red_agent/comparison/run_experiment.py --full
+and add only measured numbers here.
 
 
 SLIDE 10 - SAMPLE OUTPUT SNAPSHOTS (USE ACTUAL REPORTS)
@@ -246,5 +238,5 @@ APPENDIX - WHAT HAS BEEN COMPLETED SO FAR
 3. Endpoint+type deduplication implemented with evidence consolidation.
 4. RAG mapping hardened with primary technique enforcement by vulnerability family.
 5. Logical ATT&CK flow constrained to realistic lifecycle progression.
-6. RAG vs No-RAG comparison results exported for PPT evidence.
+6. RAG vs No-RAG comparison: pending a real run of run_experiment.py --full.
 7. Analyst output formats finalized: JSON, Markdown, and TXT.

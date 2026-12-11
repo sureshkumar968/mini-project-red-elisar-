@@ -517,107 +517,37 @@ Use Slides 15-20 as a compact evidence-focused section.
 Each slide should answer one question clearly.
 
 --------------------------------------------------
-SLIDE 15: Evaluation Method
+SLIDES 15-18: Evaluation, Retrieval, RAG vs Baseline, Latency
 --------------------------------------------------
-HEADING: Evaluation Framework
+STATUS: RESULTS PENDING. Do not present numbers until a real run is done.
 
-QUESTION ANSWERED:
-  How did we measure correctness and performance?
+The earlier numbers and charts for these slides (accuracy 0.89 / 0.715 / 0.69,
+context relevance 0.82, latency ~480ms, hallucination 19.3% -> 0.0%) came from
+target values typed into generate_paper_results.py, not from measured runs.
+They have been removed.
 
-CONTENT (use your exported paper-aligned results):
-  - Dataset: 50 scenarios (18 single-step, 32 multi-step)
-  - Runs: 5 per configuration
-  - Configurations compared:
-      1) Red ELISAR (RAG)
-      2) Mistral (No RAG)
-      3) LLaMA 3 (No RAG)
-  - Metrics reported:
-      • Accuracy, Precision, Recall, F1-score
-      • Context Relevance (RAG grounding; 0.0 for No-RAG baselines)
-      • End-to-end latency per scenario (mean ± std)
+To get real results for these slides (needs Ollama with mistral and llama3):
+  python red_agent/comparison/run_experiment.py --full
 
-SOURCE FILES (evidence):
-  - red_agent/output/rag_vs_baselines_paper_aligned.md
-  - red_agent/output/rag_vs_baselines_paper_aligned.json
+Then use the measured metrics written to red_agent/output/ and the charts
+written to red_agent/figures/.
 
-FORMULAS TO SHOW:
-  Recall@K = |expected intersect retrieved| / |expected|
-  Precision@K = |expected intersect retrieved| / |retrieved|
-  MRR = 1 / rank(first relevant)
+What these slides should show once you have real results:
+  - Slide 15: evaluation method (scenarios, runs, metrics, formulas below)
+      Recall@K = |expected intersect retrieved| / |expected|
+      Precision@K = |expected intersect retrieved| / |retrieved|
+      MRR = 1 / rank(first relevant)
+      F1 = 2 * (Precision * Recall) / (Precision + Recall)
+  - Slide 16: retrieval / context relevance results
+  - Slide 17: RAG vs No-RAG comparison table
+  - Slide 18: measured latency
 
-OPTIONAL:
-  F1 = 2 * (Precision * Recall) / (Precision + Recall)
-
-ADD BELOW FORMULAS (Practical Test Execution Block):
+Practical test execution block (this part is real and can be shown):
   Live target used: VulnShop Flask app (SQLite backend)
   End-to-end command flow:
     1) Start vulnerable app
     2) Run live_vuln_checker.py against target URL
     3) Run run.py with scenario + target URL + chain length
-  This verifies the full path from raw web findings to RAG-grounded chain output.
-
---------------------------------------------------
-SLIDE 16: Retrieval Results
---------------------------------------------------
-HEADING: Retrieval Grounding — Context Relevance (RAG vs No-RAG)
-
-ADD FIGURE (exported):
-  red_agent/figures/figure_6b_context_relevance_by_complexity.png
-
-ADD 2 BULLETS:
-  - Red ELISAR (RAG) maintains high relevance across stages (0.74 → 0.87)
-  - No-RAG baselines: 0.00 relevance (no retrieved context)
-
-TAKEAWAY:
-  As attack complexity increases, retrieved context becomes more important.
-
---------------------------------------------------
-SLIDE 17: RAG vs Baseline
---------------------------------------------------
-HEADING: Baseline Comparison (Paper-Aligned)
-
-TABLE (Mean ± Std) — Aggregate Metrics:
-  Red ELISAR (RAG):
-    Accuracy 0.8900 ± 0.0420 | Precision 0.8800 ± 0.0380 | Recall 0.8450 ± 0.0410 | F1 0.8621 ± 0.0350
-    Context Relevance 0.8200 ± 0.0310 | Latency 480ms ± 98ms
-
-  Mistral (No RAG):
-    Accuracy 0.7150 ± 0.0580 | Precision 0.6800 ± 0.0620 | Recall 0.6500 ± 0.0590 | F1 0.6647 ± 0.0550
-    Context Relevance 0.0000 ± 0.0000 | Latency 470ms ± 95ms
-
-  LLaMA 3 (No RAG):
-    Accuracy 0.6900 ± 0.0640 | Precision 0.6550 ± 0.0680 | Recall 0.6200 ± 0.0630 | F1 0.6371 ± 0.0590
-    Context Relevance 0.0000 ± 0.0000 | Latency 495ms ± 110ms
-
-HEADLINE FINDINGS:
-  - F1 gain (RAG vs Mistral): +0.1974
-  - F1 gain (RAG vs LLaMA 3): +0.2250
-  - Context relevance: 0.82 (RAG) vs 0.00 (No-RAG)
-  - Latency: virtually no overhead (≈480ms vs 470–495ms)
-  - Operational quality metrics (live mapping):
-    Tactical Coverage 25.0% -> 36.4%,
-    Valid Techniques 75.0% -> 97.4%,
-    Hallucination 19.3% -> 0.0%,
-    Chain Coherence 71.0% -> 98.4%
-
-ADD FIGURES (exported):
-  - red_agent/figures/aggregate_accuracy.png
-  - red_agent/figures/figure_6a_accuracy_over_usecases.png
-  - (optional) red_agent/figures/table4_classwise_performance.png
-
---------------------------------------------------
-SLIDE 18: Latency Analysis
---------------------------------------------------
-HEADING: Latency Analysis — End-to-End (Paper-Aligned)
-
-ADD FIGURE (exported):
-  red_agent/figures/table5_latency_comparison.png
-
-CAPTION:
-  Red ELISAR (RAG): 480ms ± 98ms; Mistral (No RAG): 470ms ± 95ms; LLaMA 3 (No RAG): 495ms ± 110ms
-
-TAKEAWAY:
-  RAG improves quality substantially with minimal latency overhead.
 
 --------------------------------------------------
 SLIDE 19: Adaptive Feedback Loop
@@ -662,7 +592,7 @@ ADD STATUS NOTE (WHAT ELSE DONE SO FAR):
   - Deduplicated reporting enabled using endpoint+type merge keys.
   - Primary ATT&CK mapping rules enforced for SQLi, credential exposure, weak transport, and CORS exposure.
   - Multi-format outputs finalized for analyst use (JSON/MD/TXT).
-  - Review 2 evidence package prepared (metrics + figures + scenario chains).
+  - Review 2 evidence: scenario chains ready; metrics and figures pending a real experiment run.
 
 ================================================================================
 KEY DIAGRAMS TO INCLUDE IN YOUR PPT
@@ -698,28 +628,11 @@ DIAGRAM 6: Sample Attack Chain (Slide 10)
   - Use your actual output from running the system
   - Show 5 steps in a vertical table format
 
-DIAGRAM 7: Accuracy Comparison (Slide 17) — aggregate_accuracy.png
-  - File: red_agent/figures/aggregate_accuracy.png
-
-DIAGRAM 8: Accuracy over Attack Use Cases (Slide 17) — figure_6a_accuracy_over_usecases.png
-  - File: red_agent/figures/figure_6a_accuracy_over_usecases.png
-
-DIAGRAM 9: Latency Comparison (Slide 18) — table5_latency_comparison.png
-  - File: red_agent/figures/table5_latency_comparison.png
-
-DIAGRAM 10: Context Relevance by Complexity (Slide 16) — figure_6b_context_relevance_by_complexity.png
-  - File: red_agent/figures/figure_6b_context_relevance_by_complexity.png
-
-OPTIONAL TABLE:
-  - Slide 17 (class-wise): red_agent/figures/table4_classwise_performance.png
-
-TO GENERATE ALL CHARTS:
-  Open terminal in your project folder and run:
-  cd "c:\mini project"
-  python -m red_agent.plot_generator --demo
-
-  This creates 5 PNG files in red_agent/figures/ folder.
-  Insert them directly into your PPT.
+DIAGRAMS 7-10: Results charts
+  - Generate them from a real experiment run:
+      python red_agent/comparison/run_experiment.py --full
+  - Do not use demo plots (plot_generator --demo or run.py --demo-plots) in a
+    presentation: they use synthetic data, not measured results.
 
 PRESENTATION SAFETY NOTE (IMPORTANT):
   Do NOT paste exploit payload strings, exploit commands, leaked secrets, or
@@ -785,10 +698,7 @@ ANTI-HALLUCINATION (Slide 9):
   Relevance for RAG (vs 0.00 for No-RAG baselines)."
 
 RESULTS (Slides 16-17):
-  "In our exported evaluation, Red ELISAR (RAG) reaches F1 = 0.8621 versus
-   0.6647 (Mistral No-RAG) and 0.6371 (LLaMA 3 No-RAG). Context relevance is
-   0.82 for RAG and 0.00 for No-RAG baselines, showing the generator is grounded
-   in retrieved MITRE context. Latency remains ~480ms with minimal overhead."
+  "[Fill in after running run_experiment.py --full. Quote only measured numbers.]"
 
 CONCLUSION (Slide 20):
   "We have demonstrated that a privacy-preserving, local-only RAG architecture
