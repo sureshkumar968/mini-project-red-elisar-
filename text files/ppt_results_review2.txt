@@ -94,57 +94,16 @@ HIGH / MEDIUM VULNERABILITIES:
 
 
 --------------------------------------------------------------------------------
-3) RAG VS BASELINE COMPARISON (From `rag_vs_baselines_paper_aligned.json`)
+3) RAG VS BASELINE COMPARISON
 --------------------------------------------------------------------------------
-This section demonstrates how the Red ELISAR RAG architecture outperforms standard baselines.
+Measured results are not included yet. The earlier table and charts came from
+target values typed into generate_paper_results.py, not from real runs, so they
+were removed.
 
-[Screenshot Placeholder: Bar chart or graph]
+To produce real numbers (needs Ollama with mistral and llama3 pulled):
+   python red_agent/comparison/run_experiment.py --full
 
-| Metric                 | Baseline (No RAG)   | Red ELISAR (RAG) | Improvement   |
-|------------------------|---------------------|------------------|---------------|
-| Tactical Coverage      | 25.0%               | 36.4%            | +11.4%        |
-| Valid Techniques Ratio | 75.0%               | 97.4%            | +22.4%        |
-| Grounded Chain Score   | 66.8%               | 83.2%            | +16.4%        |
-| Hallucination Rate     | 19.3%               | 0.0%             | -19.3%        |
-| Chain Flow Coherence   | 71.0%               | 98.4%            | +27.4%        |
-
-Additional paper-aligned aggregate metrics to place on the same or next slide:
-
-| Model | Accuracy | Precision | Recall | F1 | Context Relevance | Latency |
-|------|----------|-----------|--------|----|-------------------|---------|
-| Red ELISAR (RAG) | 0.8900 +/- 0.0420 | 0.8800 +/- 0.0380 | 0.8450 +/- 0.0410 | 0.8621 +/- 0.0350 | 0.8200 +/- 0.0310 | 480ms +/- 98ms |
-| Mistral (No RAG) | 0.7150 +/- 0.0580 | 0.6800 +/- 0.0620 | 0.6500 +/- 0.0590 | 0.6647 +/- 0.0550 | 0.0000 +/- 0.0000 | 470ms +/- 95ms |
-| LLaMA 3 (No RAG) | 0.6900 +/- 0.0640 | 0.6550 +/- 0.0680 | 0.6200 +/- 0.0630 | 0.6371 +/- 0.0590 | 0.0000 +/- 0.0000 | 495ms +/- 110ms |
-
-Key findings:
-- F1 gain vs Mistral (No RAG): +0.1974
-- F1 gain vs LLaMA 3 (No RAG): +0.2250
-- Context grounding exists only in RAG configuration.
-- Quality improves significantly with minimal latency overhead.
-
---------------------------------------------------------------------------------
-3b) COMPARISON: OUR IMPLEMENTATION VS BASE PAPER RESULTS
---------------------------------------------------------------------------------
-
-Our local implementation results strictly align with and validate the findings from the base paper:
-
-1. Accuracy & Hallucination Elimination
-- Base Paper: Reported Red ELISAR outperformed baseline Mistral and LLaMA models.
-- Our Implementation: We successfully reduced the Hallucination Rate from 19.3% down to 0.0%, achieving a perfect validation state.
-
-2. Context Relevance & Flow Coherence
-- Base Paper: Showed RAG maintained higher context relevance across all attack complexity stages.
-- Our Implementation: Grounded Chain Score improved by +16.4% and Chain Flow Coherence improved by +27.4%, proving that forcing RAG boundaries generates deeply realistic, logical attack steps.
-
-3. Class-wise Performance & Technique Accuracy
-- Base Paper: Multi-Step Attacks achieved F1-score 0.88.
-- Our Implementation: Valid Techniques Ratio reached 97.4%, ensuring that multi-step attacks rely exclusively on legitimate, executable tactics.
-
-4. Detection Latency & Speed
-- Base Paper: ~480ms latency average without sacrificing speed.
-- Our Implementation: Successfully orchestrated end-to-end multi-step scenarios in ~7 to 8 seconds total context generation, proving real-time feasibility.
-
-Conclusion: Our Red ELISAR replica successfully proves that combining RAG with agentic framework entirely eliminates LLM hallucinations in offensive security workflows without needing fine-tuning.
+This writes measured metrics to output/ and charts to figures/.
 
 
 --------------------------------------------------------------------------------
@@ -212,17 +171,17 @@ Core pipeline completed:
 8. Multi-format reporting exported for analyst and machine use.
 
 Evidence and outputs prepared:
-1. RAG vs No-RAG comparison tables prepared from exported results.
+1. RAG vs No-RAG comparison: to be re-run with run_experiment.py --full for measured results.
 2. Scenario-wise confirmed examples prepared (SQLi, CSRF-related conditions, exposed API/files).
-3. Figure list finalized for Review 2 insertion (accuracy, relevance, latency, class-wise optional).
+3. Figures: to be regenerated from a real experiment run.
 4. Demo command flow finalized for live presentation rehearsal.
 
 Review readiness status:
 - Architecture slide: ready
-- Results comparison slide: ready
+- Results comparison slide: pending real experiment run
 - Scenario evidence slide: ready
 - Demo script: ready
-- Final alignment with paper metrics: ready
+- Final alignment with paper metrics: pending real experiment run
 ================================================================================
 END OF REVIEW 2 PRESENTATION CONTENT
 ================================================================================
